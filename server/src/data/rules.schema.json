@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Automotive Expert System Rules",
+  "type": "object",
+  "required": ["metadata", "goals", "facts", "rules"],
+  "properties": {
+    "metadata": {
+      "type": "object",
+      "required": ["domain", "method", "certaintyFactorScale"],
+      "properties": {
+        "domain": { "type": "string" },
+        "method": { "type": "string" },
+        "certaintyFactorScale": {
+          "type": "object",
+          "required": ["min", "max"],
+          "properties": {
+            "min": { "type": "number" },
+            "max": { "type": "number" }
+          }
+        }
+      }
+    },
+    "goals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "label", "description", "category", "recommendation"],
+        "properties": {
+          "id": { "type": "string" },
+          "label": { "type": "string" },
+          "description": { "type": "string" },
+          "category": { "type": "string" },
+          "recommendation": { "type": "string" }
+        }
+      }
+    },
+    "facts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "label", "askable"],
+        "properties": {
+          "id": { "type": "string" },
+          "label": { "type": "string" },
+          "askable": { "type": "boolean" },
+          "question": { "type": "string" },
+          "hint": { "type": "string" },
+          "description": { "type": "string" }
+        }
+      }
+    },
+    "rules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "conclusion", "premises", "cf", "explanation"],
+        "properties": {
+          "id": { "type": "string" },
+          "conclusion": { "type": "string" },
+          "premises": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string" }
+          },
+          "cf": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "priority": { "type": "integer" },
+          "explanation": { "type": "string" }
+        }
+      }
+    }
+  }
+}

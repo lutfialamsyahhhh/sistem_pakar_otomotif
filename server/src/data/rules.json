@@ -1,0 +1,331 @@
+{
+  "metadata": {
+    "domain": "diagnosa_kerusakan_motor_matic_v2",
+    "method": "backward_chaining_dfs",
+    "certaintyFactorScale": {
+      "min": 0,
+      "max": 1
+    }
+  },
+  "goals": [
+    {
+      "id": "mesin_mati_total",
+      "label": "Mesin Mati Total (Mogok)",
+      "description": "Kondisi mesin gagal melakukan pembakaran akibat hilangnya salah satu unsur wajib: Udara (Kompresi), Bahan Bakar (Bensin), atau Api (Kelistrikan).",
+      "category": "Mesin Utama",
+      "recommendation": "Cek kelistrikan/busi, ketersediaan bensin di tangki, dan tekanan kompresi mesin."
+    },
+    {
+      "id": "bearing_roda_rusak",
+      "label": "Laher (Bearing) Roda Depan Rusak",
+      "description": "Keausan atau pecahnya bantalan roda depan akibat faktor fisik roda kecil dan rute jalan yang hancur.",
+      "category": "Kaki-kaki",
+      "recommendation": "Segera ganti bearing roda depan dengan part orisinal untuk keamanan berkendara."
+    },
+    {
+      "id": "kerusakan_mekanis_fisik",
+      "label": "Kerusakan Mekanis Fisik (Suara Kasar)",
+      "description": "Timbulnya suara aneh (klotok/decit) akibat komponen yang kendur, lewat umur, atau kualitas rendah.",
+      "category": "Mesin & Body",
+      "recommendation": "Kencangkan baut-baut yang kendur dan ganti suku cadang yang sudah aus dengan mutu tinggi."
+    },
+    {
+      "id": "mesin_overheat",
+      "label": "Sistem Pendingin Gagal (Overheat)",
+      "description": "Mesin panas berlebih melampaui batas aman (130 derajat) akibat kegagalan sistem pendinginan air radiator.",
+      "category": "Sistem Pendingin",
+      "recommendation": "Isi ulang air radiator dan cek fungsi kipas radiator serta sensor suhu."
+    },
+    {
+      "id": "masalah_cvt_gredek",
+      "label": "Masalah pada Kampas Ganda/CVT (Gredek)",
+      "description": "Ketidaksinkronan putaran pada area transmisi otomatis akibat gaya sentrifugal yang tidak setara.",
+      "category": "Transmisi",
+      "recommendation": "Bongkar blok CVT, bersihkan kampas ganda, dan pastikan pergerakan roller normal."
+    },
+    {
+      "id": "kebocoran_oli_mesin",
+      "label": "Kebocoran Oli pada Blok Mesin (Rembes)",
+      "description": "Seal oli tidak rapat akibat kualitas paking buruk atau momen pengencangan baut yang tidak presisi.",
+      "category": "Mesin Utama",
+      "recommendation": "Ganti paking mesin, gunakan sealent berkualitas, dan pastikan pengencangan baut sesuai torsi."
+    },
+    {
+      "id": "ganti_kampas_rem",
+      "label": "Kampas Rem Wajib Diganti",
+      "description": "Ketebalan kampas rem sudah menyusut drastis (sisa 10%) dan membahayakan keselamatan.",
+      "category": "Sistem Pengereman",
+      "recommendation": "Segera ganti kampas rem (discbrakepad/shoe) untuk menjaga daya cengkeram rem."
+    },
+    {
+      "id": "malfungsi_sistem_elektronik",
+      "label": "Malfungsi Sistem Elektronik (Check Engine)",
+      "description": "Sensor mesin mendeteksi parameter yang tertabrak atau melewati ambang batas aman setelan CPU.",
+      "category": "Sistem Elektronik",
+      "recommendation": "Lakukan reset ECU atau diagnosa menggunakan scanner untuk melihat sensor yang bermasalah."
+    },
+    {
+      "id": "keausan_dini_suku_cadang",
+      "label": "Keausan Dini Suku Cadang (Premature Wear)",
+      "description": "Suku cadang berkualitas rendah hancur dalam waktu singkat karena tidak kuat menahan beban putaran RPM tinggi.",
+      "category": "Suku Cadang",
+      "recommendation": "Gunakan suku cadang berkualitas tinggi jika motor sering digunakan pada RPM tinggi."
+    }
+  ],
+  "facts": [
+    {
+      "id": "pengapian_mati",
+      "label": "Kelistrikan/Pengapian mati total",
+      "askable": true,
+      "question": "Apakah tidak ada percikan api dari busi atau kelistrikan mati total?",
+      "hint": "Cek busi dan kondisi aki."
+    },
+    {
+      "id": "bensin_kosong",
+      "label": "Bensin di tangki kosong",
+      "askable": true,
+      "question": "Apakah bensin di tangki habis atau tidak mengalir ke mesin?",
+      "hint": "Cek indikator bensin."
+    },
+    {
+      "id": "kompresi_hilang",
+      "label": "Kompresi mesin hilang",
+      "askable": true,
+      "question": "Apakah tekanan mesin terasa ringan/hilang (tidak ada udara)?",
+      "hint": "Gunakan kick starter untuk merasakan tekanannya."
+    },
+    {
+      "id": "roda_kecil_matic",
+      "label": "Roda motor matic berukuran kecil",
+      "askable": true,
+      "question": "Apakah motor Anda adalah tipe matic dengan ukuran roda yang kecil?",
+      "hint": "Ukuran roda matic standar biasanya 14 inci."
+    },
+    {
+      "id": "rute_jalan_rusak",
+      "label": "Sering melewati jalan rusak/genangan",
+      "askable": true,
+      "question": "Apakah rute Anda sering melewati jalan rusak atau banyak genangan air (seperti rute Bandung)?",
+      "hint": "Faktor eksternal ini memicu beban gesekan tinggi pada laher."
+    },
+    {
+      "id": "mur_baut_kendur",
+      "label": "Mur atau baut kendur",
+      "askable": true,
+      "question": "Apakah terdapat mur atau baut yang pemasangannya kendur?",
+      "hint": "Baut kendur memicu suara kasar dan getaran."
+    },
+    {
+      "id": "suku_cadang_lewat_umur",
+      "label": "Suku cadang lewat umur pakai",
+      "askable": true,
+      "question": "Apakah komponen suku cadang sudah lama tidak diganti (melewati umur pakai)?",
+      "hint": "Setiap part memiliki batas kilometer tertentu."
+    },
+    {
+      "id": "sparepart_mutu_rendah",
+      "label": "Sparepart mutu rendah",
+      "askable": true,
+      "question": "Apakah Anda menggunakan suku cadang dengan kualitas/mutu rendah?",
+      "hint": "Part non-orisinal biasanya memiliki ketahanan gesekan buruk."
+    },
+    {
+      "id": "suhu_di_atas_130",
+      "label": "Suhu mesin di atas 130 derajat",
+      "askable": true,
+      "question": "Apakah indikator mendeteksi suhu mesin melampaui 130 derajat celcius?",
+      "hint": "Ini adalah ambang batas maksimal panas mesin."
+    },
+    {
+      "id": "air_radiator_habis",
+      "label": "Air radiator habis/mengembun",
+      "askable": true,
+      "question": "Apakah air radiator habis atau terlihat menguap/mengembun karena panas?",
+      "hint": "Cek tabung reservoir radiator."
+    },
+    {
+      "id": "tarikan_gredek",
+      "label": "Tarikan motor terasa gredek",
+      "askable": true,
+      "question": "Apakah motor Anda terasa bergetar (gredek) saat mulai ditarik gas?",
+      "hint": "Gredek menunjukkan masalah pada transmisi otomatis."
+    },
+    {
+      "id": "sentrifugal_tidak_setara",
+      "label": "Gaya sentrifugal CVT tidak setara",
+      "askable": true,
+      "question": "Apakah Anda merasa putaran mesin ke CVT tidak setara atau dorongan baliknya tidak pas?",
+      "hint": "Ini mengindikasikan putaran CVT tidak sinkron."
+    },
+    {
+      "id": "paking_jelek",
+      "label": "Kualitas paking (packing) jelek",
+      "askable": true,
+      "question": "Apakah kualitas paking mesin yang digunakan terlihat buruk/jelek?",
+      "hint": "Paking jelek membuat seal oli tidak rapat."
+    },
+    {
+      "id": "momen_baut_kurang",
+      "label": "Momen pengencangan baut kurang",
+      "askable": true,
+      "question": "Apakah baut mesin kurang kencang atau pemasangannya tidak presisi (momen salah)?",
+      "hint": "Seal oli membutuhkan pengencangan baut yang presisi."
+    },
+    {
+      "id": "tekstur_mesin_tidak_rata",
+      "label": "Tekstur mesin tidak rata/terbentur",
+      "askable": true,
+      "question": "Apakah blok mesin teksturnya tidak rata atau pernah terbentur benda asing?",
+      "hint": "Cacat pada permukaan blok mesin memicu rembesan oli."
+    },
+    {
+      "id": "fisik_pad_menyusut",
+      "label": "Fisik kampas rem menyusut",
+      "askable": true,
+      "question": "Apakah terlihat secara fisik bahwa pad kampas rem sudah sangat tipis?",
+      "hint": "Cek ketebalan kampas rem secara visual."
+    },
+    {
+      "id": "sisa_kampas_10_persen",
+      "label": "Sisa ketebalan kampas rem 10%",
+      "askable": true,
+      "question": "Apakah sisa ketebalan kampas hanya tinggal sekitar 10% dari ukuran aslinya?",
+      "hint": "Ini adalah batas aus maksimal yang diizinkan."
+    },
+    {
+      "id": "lampu_peringatan_menyala",
+      "label": "Lampu indikator peringatan menyala",
+      "askable": true,
+      "question": "Apakah lampu peringatan (Check Engine) di instrumen Anda menyala?",
+      "hint": "Indikator menyala saat parameter sistem tertabrak."
+    },
+    {
+      "id": "parameter_melebihi_batas",
+      "label": "Parameter sensor melebihi batas CPU",
+      "askable": true,
+      "question": "Apakah sensor mendeteksi data yang melebihi angka batas setelan CPU?",
+      "hint": "CPU memonitor data suhu/tekanan aktual."
+    },
+    {
+      "id": "harga_sangat_murah",
+      "label": "Harga sparepart sangat murah",
+      "askable": true,
+      "question": "Apakah Anda menggunakan suku cadang berkualitas rendah dengan harga paling murah?",
+      "hint": "Part murah biasanya memiliki ketahanan material yang buruk."
+    },
+    {
+      "id": "putaran_mesin_tinggi",
+      "label": "Mesin sering di putaran tinggi",
+      "askable": true,
+      "question": "Apakah motor sering dioperasikan pada putaran tinggi (misal 1200 RPM)?",
+      "hint": "Beban kerja tinggi mempercepat keausan dini."
+    }
+  ],
+  "rules": [
+    {
+      "id": "R-MATI-01",
+      "conclusion": "mesin_mati_total",
+      "premises": ["pengapian_mati"],
+      "cf": 0.95,
+      "explanation": "Syarat pembakaran gagal karena ketiadaan api (kelistrikan)."
+    },
+    {
+      "id": "R-MATI-02",
+      "conclusion": "mesin_mati_total",
+      "premises": ["bensin_kosong"],
+      "cf": 1.0,
+      "explanation": "Syarat pembakaran gagal karena ketiadaan bahan bakar (bensin)."
+    },
+    {
+      "id": "R-MATI-03",
+      "conclusion": "mesin_mati_total",
+      "premises": ["kompresi_hilang"],
+      "cf": 0.85,
+      "explanation": "Syarat pembakaran gagal karena ketiadaan oksigen (kompresi)."
+    },
+    {
+      "id": "R-LAHER-01",
+      "conclusion": "bearing_roda_rusak",
+      "premises": ["roda_kecil_matic", "rute_jalan_rusak"],
+      "cf": 0.9,
+      "explanation": "Ukuran roda kecil dan rute jalan rusak/genangan air di Bandung memicu beban gesekan ekstrem pada laher."
+    },
+    {
+      "id": "R-SUARA-01",
+      "conclusion": "kerusakan_mekanis_fisik",
+      "premises": ["mur_baut_kendur"],
+      "cf": 0.75,
+      "explanation": "Baut kendur memicu getaran dan suara klotok-klotok."
+    },
+    {
+      "id": "R-SUARA-02",
+      "conclusion": "kerusakan_mekanis_fisik",
+      "premises": ["suku_cadang_lewat_umur"],
+      "cf": 0.85,
+      "explanation": "Suku cadang lewat umur memicu timbulnya suara aneh."
+    },
+    {
+      "id": "R-SUARA-03",
+      "conclusion": "kerusakan_mekanis_fisik",
+      "premises": ["sparepart_mutu_rendah"],
+      "cf": 0.8,
+      "explanation": "Suku cadang mutu rendah memicu timbulnya suara aneh akibat durabilitas buruk."
+    },
+    {
+      "id": "R-OVH-01",
+      "conclusion": "mesin_overheat",
+      "premises": ["suhu_di_atas_130", "air_radiator_habis"],
+      "cf": 0.98,
+      "explanation": "Suhu kritis di atas 130 derajat dan air radiator habis menandakan sistem pendingin gagal total."
+    },
+    {
+      "id": "R-CVT-01",
+      "conclusion": "masalah_cvt_gredek",
+      "premises": ["tarikan_gredek", "sentrifugal_tidak_setara"],
+      "cf": 0.92,
+      "explanation": "Gredek dipicu oleh putaran CVT yang tidak sinkron dan gaya sentrifugal yang tidak setara."
+    },
+    {
+      "id": "R-REMBES-01",
+      "conclusion": "kebocoran_oli_mesin",
+      "premises": ["paking_jelek"],
+      "cf": 0.7,
+      "explanation": "Kualitas paking jelek membuat seal oli tidak rapat."
+    },
+    {
+      "id": "R-REMBES-02",
+      "conclusion": "kebocoran_oli_mesin",
+      "premises": ["momen_baut_kurang"],
+      "cf": 0.75,
+      "explanation": "Momen pengencangan baut yang salah membuat seal oli tidak rapat."
+    },
+    {
+      "id": "R-REMBES-03",
+      "conclusion": "kebocoran_oli_mesin",
+      "premises": ["tekstur_mesin_tidak_rata"],
+      "cf": 0.8,
+      "explanation": "Permukaan mesin tidak rata membuat seal oli tidak rapat."
+    },
+    {
+      "id": "R-REM-01",
+      "conclusion": "ganti_kampas_rem",
+      "premises": ["fisik_pad_menyusut", "sisa_kampas_10_persen"],
+      "cf": 1.0,
+      "explanation": "Ketebalan sisa 10% adalah batas aus mutlak untuk penggantian kampas rem."
+    },
+    {
+      "id": "R-SENSOR-01",
+      "conclusion": "malfungsi_sistem_elektronik",
+      "premises": ["lampu_peringatan_menyala", "parameter_melebihi_batas"],
+      "cf": 0.95,
+      "explanation": "Lampu check engine menyala karena data sensor melebihi ambang batas CPU."
+    },
+    {
+      "id": "R-AUS-01",
+      "conclusion": "keausan_dini_suku_cadang",
+      "premises": ["harga_sangat_murah", "putaran_mesin_tinggi"],
+      "cf": 0.88,
+      "explanation": "Material suku cadang murah tidak sanggup menahan beban gaya putar mesin tinggi secara berkelanjutan."
+    }
+  ]
+}
