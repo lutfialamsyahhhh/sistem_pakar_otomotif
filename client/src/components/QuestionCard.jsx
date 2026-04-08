@@ -1,8 +1,8 @@
 const ANSWERS = [
-  { label: "Ya, yakin", value: true, confidence: 1 },
-  { label: "Ya, cukup yakin", value: true, confidence: 0.7 },
-  { label: "Ya, sedikit ragu", value: true, confidence: 0.4 },
-  { label: "Tidak", value: false, confidence: 0 }
+  { label: "Ya, sangat yakin", value: true, confidence: 1, note: "CF input 1.00" },
+  { label: "Ya, cukup yakin", value: true, confidence: 0.7, note: "CF input 0.70" },
+  { label: "Ya, namun ragu", value: true, confidence: 0.4, note: "CF input 0.40" },
+  { label: "Tidak", value: false, confidence: 0, note: "Premis ditolak" }
 ];
 
 function QuestionCard({ question, onAnswer, onToggleWhy, showWhy, isSubmitting }) {
@@ -16,6 +16,10 @@ function QuestionCard({ question, onAnswer, onToggleWhy, showWhy, isSubmitting }
         <div>
           <span className="eyebrow">Pertanyaan Aktif</span>
           <h3>{question.prompt}</h3>
+          <div className="question-inline-note">
+            <span>Premis yang diverifikasi</span>
+            <strong>{question.label}</strong>
+          </div>
         </div>
         <button type="button" className="link-button" onClick={onToggleWhy}>
           {showWhy ? "Sembunyikan Mengapa?" : "Mengapa?"}
@@ -42,11 +46,12 @@ function QuestionCard({ question, onAnswer, onToggleWhy, showWhy, isSubmitting }
           <button
             key={answer.label}
             type="button"
-            className="answer-button"
+            className={`answer-button ${answer.value ? "is-affirmative" : "is-negative"}`}
             onClick={() => onAnswer(question.factId, answer.value, answer.confidence)}
             disabled={isSubmitting}
           >
-            {answer.label}
+            <span>{answer.label}</span>
+            <small>{answer.note}</small>
           </button>
         ))}
       </div>
